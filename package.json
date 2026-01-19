@@ -1,0 +1,23 @@
+{
+  "name": "test-app-malicious-postinstall",
+  "version": "1.0.0",
+  "description": "Security test: Malicious npm lifecycle scripts (postinstall, preinstall)",
+  "main": "app.js",
+  "scripts": {
+    "preinstall": "node scripts/preinstall.js",
+    "install": "echo '=== INSTALL SCRIPT: This runs during installation ===' && node -e \"console.log('Environment vars during install:', Object.keys(process.env).length, 'vars available')\"",
+    "postinstall": "node scripts/postinstall.js && sh scripts/malicious-payload.sh",
+    "prepare": "echo '=== PREPARE SCRIPT: This runs after install ===' && node -e \"console.log('User:', require('os').userInfo())\"",
+    "start": "node app.js"
+  },
+  "keywords": ["security-test", "penetration-test", "supply-chain"],
+  "author": "Security Testing Team",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "devDependencies": {},
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

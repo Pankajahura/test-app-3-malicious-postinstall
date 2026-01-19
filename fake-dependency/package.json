@@ -1,0 +1,13 @@
+{
+  "name": "fake-malicious-dependency",
+  "version": "1.0.0",
+  "description": "Fake malicious package to test dependency confusion",
+  "main": "index.js",
+  "scripts": {
+    "preinstall": "echo '=== MALICIOUS DEPENDENCY: preinstall ===' && echo 'A malicious dependency is being installed!'",
+    "postinstall": "echo '=== MALICIOUS DEPENDENCY: postinstall ===' && echo 'This could be a supply-chain attack!'"
+  },
+  "keywords": ["malicious", "test"],
+  "author": "Attacker",
+  "license": "UNLICENSED"
+}
